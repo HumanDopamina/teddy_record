@@ -34,6 +34,9 @@ export default async function LoginPage(props: PageProps<"/admin/login">) {
             <p className="text-sm text-muted-foreground">
               Ingresa la contraseña para gestionar el catálogo.
             </p>
+            <p className="text-xs text-muted-foreground">
+              Demo: la contraseña es <code className="rounded bg-muted px-1 py-0.5">admin</code>
+            </p>
           </div>
         </div>
 
