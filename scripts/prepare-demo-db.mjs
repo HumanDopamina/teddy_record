@@ -14,6 +14,11 @@ const env = {
   DATABASE_URL: "file:./prisma/demo.db",
 };
 
+execSync("pnpm exec prisma generate --config prisma7.config.ts", {
+  stdio: "inherit",
+  env,
+});
+
 execSync("pnpm exec prisma migrate deploy --config prisma7.config.ts", {
   stdio: "inherit",
   env,
