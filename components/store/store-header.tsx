@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+
+import { useCart } from "@/lib/store/cart";
 
 const NAV = [
   { href: "/", label: "Inicio" },
@@ -6,6 +10,7 @@ const NAV = [
 ];
 
 export function StoreHeader() {
+  const { count } = useCart();
   return (
     <header className="border-b-2 border-foreground bg-background">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
@@ -40,7 +45,7 @@ export function StoreHeader() {
             href="/carrito"
             className="inline-flex items-center gap-2 border-2 border-foreground px-3 py-2 text-sm font-bold uppercase tracking-wide shadow-[3px_3px_0_0_var(--foreground)] transition-transform hover:-translate-x-px hover:-translate-y-px"
           >
-            Carrito <span className="bg-accent px-1.5 text-accent-foreground">0</span>
+            Carrito <span className="bg-accent px-1.5 text-accent-foreground">{count}</span>
           </Link>
         </div>
       </div>

@@ -1,12 +1,16 @@
 import { formatearPrecio } from "@/lib/admin/format";
+import { AddToCart } from "@/components/store/add-to-cart";
 
 type Producto = {
+  id: number;
+  slug: string;
   nombre: string;
   tipo: string;
   precioCentavos: number;
   precioAnteriorCentavos: number | null;
   descripcionCorta: string;
   artista: string | null;
+  imagenPrincipal: string | null;
   stock: number;
   categoria: { nombre: string };
 };
@@ -56,33 +60,18 @@ export function ProductInfo({ producto }: { producto: Producto }) {
 
       <p className="max-w-prose text-base leading-7 text-muted-foreground">{producto.descripcionCorta}</p>
 
-      <div className="space-y-4 border-t-2 border-foreground pt-6">
-        <div className="flex items-center gap-3">
-          <label htmlFor="cantidad" className="text-sm font-bold uppercase tracking-wide">
-            Cantidad
-          </label>
-          <input
-            id="cantidad"
-            name="cantidad"
-            type="number"
-            min={1}
-            max={Math.max(1, producto.stock)}
-            defaultValue={1}
-            disabled={agotado}
-            className="w-20 border-2 border-foreground bg-background px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-accent"
-          />
-        </div>
-        <button
-          type="button"
-          disabled={agotado}
-          className="btn-spray w-full disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {agotado ? "Agotado" : "Agregar al carrito"}
-        </button>
-        <p className="font-marker text-sm text-muted-foreground">
-          * carrito en modo maqueta (por ahora)
-        </p>
-      </div>
+      <AddToCart
+        product={{
+          id: producto.id,
+          slug: producto.slug,
+          nombre: producto.nombre,
+          precioCentavos: producto.precioCentavos,
+          imagenPrincipal: producto.imagenPrincipal,
+          tipo: producto.tipo,
+          artista: producto.artista,
+          stock: producto.stock,
+        }}
+      />
     </div>
   );
 }
