@@ -1,4 +1,11 @@
+import { io } from "next/cache";
+import { Suspense } from "react";
 import Link from "next/link";
+
+async function CurrentYear() {
+  await io();
+  return <>{new Date().getFullYear()}</>;
+}
 
 export function StoreFooter() {
   return (
@@ -43,7 +50,9 @@ export function StoreFooter() {
       </div>
 
       <div className="border-t border-background/20 px-4 py-4 text-center text-xs uppercase tracking-widest text-background/60">
-        <p>© {new Date().getFullYear()} Teddy Record — Todos los derechos reservados.</p>
+        <p>
+          © <Suspense fallback="2026"><CurrentYear /></Suspense> Teddy Record — Todos los derechos reservados.
+        </p>
       </div>
     </footer>
   );

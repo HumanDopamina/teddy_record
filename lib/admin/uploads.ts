@@ -12,10 +12,20 @@ const EXTENSIONES: Record<string, string> = {
 };
 
 const TAMANO_MAXIMO = 5 * 1024 * 1024;
+const UPLOAD_PREFIX = "/uploads/productos/";
+const DEMO_UPLOAD_PREFIX = "/api/uploads/productos/";
 
 export class UploadError extends Error {}
 
+function esVercel() {
+  return !!process.env.VERCEL;
+}
+
 function carpetaUploads() {
+  // En Vercel el proyecto es read-only; usamos /tmp para uploads temporales.
+  if (esVercel()) {
+    return path.join("/tmp", "uploads", "productos");
+  }
   return path.join(process.cwd(), "public", "uploads", "productos");
 }
 
@@ -29,6 +39,10 @@ function nombreSeguro(slug: string) {
     .slice(0, 60);
 
   return base || "producto";
+}
+
+function urlPublica(filename: string) {
+  return `${esVercel() ? DEMO_UPLOAD_PREFIX : UPLOAD_PREFIX}${filename}`;
 }
 
 export async function guardarImagen(file: File, slug: string) {
@@ -54,22 +68,33 @@ export async function guardarImagen(file: File, slug: string) {
     Buffer.from(await file.arrayBuffer()),
   );
 
-  return `/uploads/productos/${filename}`;
+  return urlPublica(filename);
 }
 
 export async function eliminarImagen(publicPath: string) {
-  if (!publicPath.startsWith("/uploads/productos/")) {
+  const prefix = publicPath.startsWith(DEMO_UPLOAD_PREFIX)
+    ? DEMO_UPLOAD_PREFIX
+    : publicPath.startsWith(UPLOAD_PREFIX)
+      ? UPLOAD_PREFIX
+      : null;
+
+  if (!prefix) {
     return;
   }
 
   const relative = publicPath
-    .replace(/^\/uploads\/productos\//, "")
+    .replace(prefix, "")
     .split("/")
     .filter(Boolean);
 
+  // Solo permitimos un nombre de archivo plano (sin subdirectorios).
   if (relative.length !== 1) {
     return;
   }
 
-  await rm(path.join(carpetaUploads(), relative[0]), { force: true });
+  const directory = prefix === DEMO_UPLOAD_PREFIX
+    ? path.join("/tmp", "uploads", "productos")
+    : path.join(process.cwd(), "public", "uploads", "productos");
+
+  await rm(path.join(directory, relative[0]), { force: true });
 }

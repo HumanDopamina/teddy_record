@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { formatearPrecio, numeroPedido } from "@/lib/admin/format";
 import { prisma } from "@/lib/prisma";
 
+export const instant = false;
+
 export default async function GraciasPage(
   props: PageProps<"/checkout/gracias">,
 ) {

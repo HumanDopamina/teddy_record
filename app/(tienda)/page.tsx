@@ -5,17 +5,19 @@ import { ProductGrid } from "@/components/store/product-grid";
 import { SectionHeading } from "@/components/store/section-heading";
 import { getProductosDestacados, getProductosNovedades } from "@/lib/store/queries";
 
+export const instant = false;
+
 export default async function HomePage() {
   const [destacados, novedades] = await Promise.all([
-    getProductosDestacados(4),
+    getProductosDestacados(6),
     getProductosNovedades(4),
   ]);
 
-  const heroProducto = destacados[0] ?? novedades[0] ?? null;
+  const heroProductos = destacados.length > 0 ? destacados : novedades.slice(0, 6);
 
   return (
     <>
-      <Hero producto={heroProducto} />
+      <Hero productos={heroProductos} />
 
       <CategoryTiles />
 
@@ -39,7 +41,7 @@ export default async function HomePage() {
             description="Piezas elegidas para no perdértelas."
             href="/catalogo"
           />
-          <ProductGrid productos={destacados.length > 0 ? destacados : novedades} />
+          <ProductGrid productos={destacados.length > 0 ? destacados.slice(0, 4) : novedades} />
         </div>
       </section>
     </>

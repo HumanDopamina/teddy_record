@@ -293,9 +293,10 @@ export function ProductoForm({
               defaultChecked={producto?.destacado}
             />
             <div>
-              <Label htmlFor="destacado">Destacado</Label>
+              <Label htmlFor="destacado">Destacado en inicio</Label>
               <p className="text-xs text-muted-foreground">
-                Solo aplica si el producto está publicado.
+                Aparece en el carrusel principal del inicio y en la sección
+                &quot;Selección destacada&quot;. Solo aplica si está publicado.
               </p>
             </div>
           </div>
@@ -337,8 +338,10 @@ export function ProductoForm({
       <section className="space-y-4">
         <h2 className="text-lg font-semibold">Imágenes</h2>
         <p className="text-sm text-muted-foreground">
-          Se guardan en <code>public/uploads/productos</code>. Formatos: JPG,
-          PNG, WEBP, AVIF o GIF. Máximo 5 MB por imagen.
+          Formatos: JPG, PNG, WEBP, AVIF o GIF. Máximo 5 MB por imagen.
+          {process.env.NODE_ENV === "production"
+            ? " En la demo desplegada, los archivos subidos son temporales."
+            : " En local se guardan en public/uploads/productos."}
         </p>
 
         <div className="grid gap-4 sm:grid-cols-2">

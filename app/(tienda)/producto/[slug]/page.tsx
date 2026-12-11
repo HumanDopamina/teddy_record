@@ -8,6 +8,8 @@ import { ProductInfo } from "@/components/store/product-info";
 import { SectionHeading } from "@/components/store/section-heading";
 import { getProductoPorSlug, getProductosRelacionados } from "@/lib/store/queries";
 
+export const instant = false;
+
 const TIPO_LABEL: Record<string, string> = {
   vinilo: "Vinilos",
   cd: "CDs",

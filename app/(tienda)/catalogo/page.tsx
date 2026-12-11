@@ -4,6 +4,8 @@ import { ProductGrid } from "@/components/store/product-grid";
 import { Pagination } from "@/components/admin/pagination";
 import { getCatalogo, getCategoriasStore, PRODUCTOS_POR_PAGINA } from "@/lib/store/queries";
 
+export const instant = false;
+
 function primerValor(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }

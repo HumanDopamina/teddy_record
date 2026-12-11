@@ -47,3 +47,5 @@ next-env.d.ts
 *.db-journal
 *.db-shm
 *.db-wal
+# DB base seedada para demo en Vercel (se copia a /tmp en runtime)
+!prisma/demo.db
