@@ -1,0 +1,75 @@
+import "server-only";
+
+import path from "node:path";
+import { mkdir, rm, writeFile } from "node:fs/promises";
+
+const EXTENSIONES: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/avif": "avif",
+  "image/gif": "gif",
+};
+
+const TAMANO_MAXIMO = 5 * 1024 * 1024;
+
+export class UploadError extends Error {}
+
+function carpetaUploads() {
+  return path.join(process.cwd(), "public", "uploads", "productos");
+}
+
+function nombreSeguro(slug: string) {
+  const base = slug
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+
+  return base || "producto";
+}
+
+export async function guardarImagen(file: File, slug: string) {
+  const extension = EXTENSIONES[file.type];
+
+  if (!extension) {
+    throw new UploadError(
+      "Formato no permitido. Usa JPG, PNG, WEBP, AVIF o GIF.",
+    );
+  }
+
+  if (file.size > TAMANO_MAXIMO) {
+    throw new UploadError("La imagen supera el límite de 5 MB.");
+  }
+
+  const unique = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const filename = `${nombreSeguro(slug)}-${unique}.${extension}`;
+  const directory = carpetaUploads();
+
+  await mkdir(directory, { recursive: true });
+  await writeFile(
+    path.join(directory, filename),
+    Buffer.from(await file.arrayBuffer()),
+  );
+
+  return `/uploads/productos/${filename}`;
+}
+
+export async function eliminarImagen(publicPath: string) {
+  if (!publicPath.startsWith("/uploads/productos/")) {
+    return;
+  }
+
+  const relative = publicPath
+    .replace(/^\/uploads\/productos\//, "")
+    .split("/")
+    .filter(Boolean);
+
+  if (relative.length !== 1) {
+    return;
+  }
+
+  await rm(path.join(carpetaUploads(), relative[0]), { force: true });
+}

@@ -1,0 +1,93 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Categoria {
+  id          Int        @id @default(autoincrement())
+  nombre      String
+  slug        String     @unique
+  descripcion String?
+  productos   Producto[]
+}
+
+model Producto {
+  id                     Int       @id @default(autoincrement())
+  nombre                 String
+  slug                   String    @unique
+  tipo                   String // vinilo | cd | merch | accesorio
+  precioCentavos         Int
+  precioAnteriorCentavos Int?
+  descripcionCorta       String
+  descripcionLarga       String?
+  imagenPrincipal        String
+  galeria                String?
+  categoriaId            Int
+  categoria              Categoria @relation(fields: [categoriaId], references: [id], onDelete: Restrict)
+  stock                  Int       @default(0)
+  estado                 String    @default("borrador")
+  sku                    String?   @unique
+  destacado              Boolean   @default(false)
+
+  artista        String?
+  genero         String?
+  sello          String?
+  anio           Int?
+  formato        String?
+  velocidad      String?
+  peso           String?
+  numeroDiscos   Int?
+  colorEdicion   String?
+  edicion        String?
+  tracklist      String?
+  tipoMerch      String?
+  talla          String?
+  color          String?
+  material       String?
+  dimensiones    String?
+  tipoAccesorio  String?
+  marca          String?
+  compatibilidad String?
+
+  items     PedidoItem[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model Pedido {
+  id               Int          @id @default(autoincrement())
+  nombreCliente    String
+  email            String
+  telefono         String?
+  direccion        String
+  ciudad           String
+  codigoPostal     String
+  pais             String
+  subtotalCentavos Int
+  envioCentavos    Int          @default(0)
+  totalCentavos    Int
+  estado           String       @default("pendiente")
+  notas            String?
+  items            PedidoItem[]
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+}
+
+model PedidoItem {
+  id                     Int      @id @default(autoincrement())
+  pedidoId               Int
+  pedido                 Pedido   @relation(fields: [pedidoId], references: [id])
+  productoId             Int
+  producto               Producto @relation(fields: [productoId], references: [id], onDelete: Restrict)
+  nombreProducto         String
+  precioUnitarioCentavos Int
+  cantidad               Int
+  subtotalCentavos       Int
+}
