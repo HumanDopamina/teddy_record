@@ -17,53 +17,26 @@ export const PRODUCTOS_POR_PAGINA = 20;
 export async function getDashboardData() {
   await io();
 
-  const inicioDelDia = new Date();
-  inicioDelDia.setHours(0, 0, 0, 0);
-
-  const [
-    totalProductos,
-    publicados,
-    borradores,
-    archivados,
-    pedidosPendientes,
-    pedidosDelDia,
-    stockBajo,
-    ultimosPedidos,
-  ] = await Promise.all([
-    prisma.producto.count(),
-    prisma.producto.count({ where: { estado: "publicado" } }),
-    prisma.producto.count({ where: { estado: "borrador" } }),
-    prisma.producto.count({ where: { estado: "archivado" } }),
-    prisma.pedido.count({ where: { estado: "pendiente" } }),
-    prisma.pedido.count({ where: { createdAt: { gte: inicioDelDia } } }),
-    prisma.producto.findMany({
-      where: { estado: "publicado", stock: { lte: 5 } },
-      orderBy: { stock: "asc" },
-      take: 5,
-      select: { id: true, nombre: true, stock: true },
-    }),
-    prisma.pedido.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 5,
-      select: {
-        id: true,
-        nombreCliente: true,
-        totalCentavos: true,
-        estado: true,
-        createdAt: true,
-      },
-    }),
-  ]);
+  const [totalProductos, publicados, borradores, archivados, stockBajo] =
+    await Promise.all([
+      prisma.producto.count(),
+      prisma.producto.count({ where: { estado: "publicado" } }),
+      prisma.producto.count({ where: { estado: "borrador" } }),
+      prisma.producto.count({ where: { estado: "archivado" } }),
+      prisma.producto.findMany({
+        where: { estado: "publicado", stock: { lte: 5 } },
+        orderBy: { stock: "asc" },
+        take: 5,
+        select: { id: true, nombre: true, stock: true },
+      }),
+    ]);
 
   return {
     totalProductos,
     publicados,
     borradores,
     archivados,
-    pedidosPendientes,
-    pedidosDelDia,
     stockBajo,
-    ultimosPedidos,
   };
 }
 
@@ -143,60 +116,4 @@ export async function getProductosConPedidos(id: number) {
   await io();
 
   return prisma.pedidoItem.count({ where: { productoId: id } });
-}
-
-export async function getPedidos(filtros: {
-  q?: string;
-  estado?: string;
-  page?: number;
-}) {
-  await io();
-
-  const page = Math.max(1, filtros.page ?? 1);
-  const where = {
-    ...(filtros.q
-      ? {
-          OR: [
-            { nombreCliente: { contains: filtros.q } },
-            { email: { contains: filtros.q } },
-          ],
-        }
-      : {}),
-    ...(filtros.estado ? { estado: filtros.estado } : {}),
-  };
-
-  const [pedidos, total] = await Promise.all([
-    prisma.pedido.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (page - 1) * PRODUCTOS_POR_PAGINA,
-      take: PRODUCTOS_POR_PAGINA,
-      include: {
-        _count: {
-          select: { items: true },
-        },
-      },
-    }),
-    prisma.pedido.count({ where }),
-  ]);
-
-  return { pedidos, total, page };
-}
-
-export async function getPedido(id: number) {
-  await io();
-
-  return prisma.pedido.findUnique({
-    where: { id },
-    include: {
-      items: {
-        orderBy: { id: "asc" },
-        include: {
-          producto: {
-            select: { id: true, slug: true, imagenPrincipal: true },
-          },
-        },
-      },
-    },
-  });
 }

@@ -1,4 +1,4 @@
-import { Disc3 } from "lucide-react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { isAdminAuthenticated } from "@/lib/admin/auth";
@@ -16,22 +16,31 @@ export default async function LoginPage(props: PageProps<"/admin/login">) {
     typeof searchParams.next === "string" ? searchParams.next : undefined;
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-muted/40 p-4">
-      <div className="w-full max-w-sm rounded-xl bg-card p-6 ring-1 ring-foreground/10">
-        <div className="mb-6 flex flex-col items-center gap-2 text-center">
-          <div className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <Disc3 className="size-6" />
+    <div className="flex min-h-screen w-full items-center justify-center bg-muted/30 p-4">
+      <div className="w-full max-w-sm border-2 border-foreground bg-background p-6 shadow-[6px_6px_0_0_var(--foreground)]">
+        <div className="mb-6 flex flex-col items-center gap-3 text-center">
+          <Link href="/" className="group leading-none">
+            <span className="block font-heading text-4xl tracking-wide text-foreground">
+              TEDDY
+              <span className="text-accent">/</span>
+              RECORD
+            </span>
+            <span className="font-marker text-sm text-muted-foreground">
+              panel admin
+            </span>
+          </Link>
+          <div className="space-y-1">
+            <h1 className="text-lg font-semibold">Entrar al panel</h1>
+            <p className="text-sm text-muted-foreground">
+              Ingresa la contraseña para gestionar el catálogo.
+            </p>
           </div>
-          <h1 className="text-xl font-semibold">Admin de la tienda</h1>
-          <p className="text-sm text-muted-foreground">
-            Ingresa la contraseña para gestionar el catálogo y los pedidos.
-          </p>
         </div>
 
         <LoginForm next={next} />
 
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Autenticación simple de la v1. La contraseña vive en{" "}
+          Acceso privado. La contraseña se configura en{" "}
           <code className="rounded bg-muted px-1 py-0.5">ADMIN_PASSWORD</code>.
         </p>
       </div>

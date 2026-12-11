@@ -46,7 +46,7 @@ export function ProductoEstadoBar({
             variant="ghost"
             size="sm"
             confirmTitle="¿Archivar este producto?"
-            confirmDescription="Dejará de mostrarse en la tienda, pero conservará su historial de pedidos."
+            confirmDescription="Dejará de mostrarse en la tienda, pero conservará su historial."
             confirmLabel="Archivar"
           />
         ) : (

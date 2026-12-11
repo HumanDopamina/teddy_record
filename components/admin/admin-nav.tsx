@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  LayoutDashboard,
-  Package,
-  ShoppingBag,
-  Tags,
-} from "lucide-react";
+import { LayoutDashboard, Package, Tags } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -15,7 +10,6 @@ const enlaces = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/productos", label: "Productos", icon: Package },
   { href: "/admin/categorias", label: "Categorías", icon: Tags },
-  { href: "/admin/pedidos", label: "Pedidos", icon: ShoppingBag },
 ];
 
 export function AdminNav() {
@@ -35,9 +29,9 @@ export function AdminNav() {
             key={enlace.href}
             href={enlace.href}
             className={cn(
-              "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+              "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold uppercase tracking-wide transition-colors",
               activo
-                ? "bg-primary text-primary-foreground"
+                ? "bg-foreground text-background"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >

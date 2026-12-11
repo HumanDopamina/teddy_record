@@ -82,7 +82,7 @@ export default async function EditarProductoPage(
         <CardHeader>
           <CardTitle>Zona de riesgo</CardTitle>
           <CardDescription>
-            Si el producto ya tiene pedidos se archiva en lugar de eliminarse
+            Si el producto ya tiene ventas registradas se archiva en lugar de eliminarse
             para conservar el historial. Las imágenes asociadas se borran del
             disco cuando el producto se elimina por completo.
           </CardDescription>
@@ -93,7 +93,7 @@ export default async function EditarProductoPage(
             label="Eliminar producto"
             variant="destructive"
             confirmTitle="¿Eliminar este producto?"
-            confirmDescription={`Se eliminará "${producto.nombre}" de forma permanente. Si tiene pedidos, se archivará.`}
+            confirmDescription={`Se eliminará "${producto.nombre}" de forma permanente. Si tiene ventas registradas, se archivará.`}
             confirmLabel="Eliminar"
             redirectTo="/admin/productos"
           />

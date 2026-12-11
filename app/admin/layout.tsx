@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Admin",
-  description: "Panel privado de la tienda de música.",
+  title: "Admin | Teddy Record",
+  description: "Panel privado de Teddy Record.",
   robots: { index: false, follow: false },
 };
 

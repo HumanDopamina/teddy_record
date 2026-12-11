@@ -437,7 +437,7 @@ export async function eliminarProducto(id: number): Promise<ActionResult> {
     return {
       ok: true,
       message:
-        "El producto tiene pedidos: se archivó para conservar el historial.",
+        "El producto tiene ventas registradas: se archivó para conservar el historial.",
     };
   }
 

@@ -22,10 +22,9 @@ Incluye storefront público y panel de administración para gestionar productos,
 
 ### Admin (`/admin`)
 - Login por contraseña única (`ADMIN_PASSWORD`).
-- Dashboard con resumen.
+- Dashboard con resumen del catálogo.
 - CRUD de productos (estado borrador/publicado/archivado, destacado, imagen principal y galería).
 - CRUD de categorías.
-- Gestión de pedidos y estados.
 
 ## Requisitos
 
